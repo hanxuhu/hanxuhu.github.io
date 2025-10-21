@@ -27,6 +27,18 @@
             height: 300px;
             margin-left: 20px;
         }
+        .header figure {
+            margin: 0;
+            margin-left: 20px;
+            text-align: center;
+        }
+        .header figcaption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+            max-width: 292px;
+        }
         .header .intro {
             max-width: 60%;;
             font-size: 1.1em;
@@ -100,6 +112,12 @@
                 width: 150px;
                 height: 150px;
             }
+            .header figure {
+                margin-left: 0;
+            }
+            .header figcaption {
+                max-width: 150px;
+            }
             .research-item {
                 flex-direction: column;
                 align-items: flex-start;
@@ -152,6 +170,10 @@
                 color: #66b3ff;
             }
 
+            .header figcaption {
+                color: #999;
+            }
+
             .research-item {
                 background-color: #2a2a2a;
                 color: #e0e0e0;
@@ -194,7 +216,10 @@
             <p>Currently, I'm working on synthetic data for reasoning and post-training of Large Language Models. Previously, I also worked on multilinguality</p>
             <p>I read <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" style="color:#3399ff;">The Bitter Lesson</a>, learn a lot from it. </p>
         </div>
-        <img src="images/cat_hx.jpg" alt="Hanxu Hu">
+        <figure>
+            <img src="images/cat_hx.jpg" alt="Derby the cat">
+            <figcaption>His(the cat) name is Derby, he is born in December of 2024</figcaption>
+        </figure>
     </div>
     <div class="links">
         <a href="mailto:huhanxu1233@gmail.com">Email</a> /
@@ -234,7 +259,7 @@
         <div class="research-item">
             <img src="images/MT.jpg" alt="">
             <div>
-                <h3>Source-primed Multi-turn Conversation Helps Large Language Models Translate Documents</h3>
+                <h3>Source-primed Multi-turn Conversation Helps LLMs Translate Documents</h3>
                 <p class="author-list"><strong>Hanxu Hu</strong>, Jannis Vamvas, and Rico Sennrich</p>
                 <p><em>EMNLP 2025 Findings</em></p>
                 <p><a href="https://github.com/ZurichNLP/multiturn-llm-docmt">Code</a> / <a href="https://arxiv.org/pdf/2503.10494">arXiv</a></p>
