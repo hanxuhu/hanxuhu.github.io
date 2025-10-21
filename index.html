@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hanxu Hu's Homepage</title>
     <style>
+        /* 默认浅色模式 */
         body {
             font-family: Arial, sans-serif;
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
+            background-color: #ffffff;
+            color: #000000;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
         .header {
             display: flex;
@@ -114,6 +118,70 @@
             font-size: 1.1em;
             color: #000000;
         }
+        .news-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-left: 4px solid #3399ff;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+        .news-item strong {
+            margin-right: 10px;
+        }
+        .news-item h3 {
+            margin: 5px 0 10px 0;
+            font-size: 1.1em;
+            color: #3399ff;
+        }
+        .news-item .date {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        /* 暗色模式 */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1a1a;
+                color: #e0e0e0;
+            }
+
+            .header a, .links a {
+                color: #66b3ff;
+            }
+
+            .research-item {
+                background-color: #2a2a2a;
+                color: #e0e0e0;
+            }
+
+            .research-item h3 {
+                color: #66b3ff;
+            }
+
+            .news-item {
+                background-color: #1e2a3a;
+                border-left-color: #66b3ff;
+            }
+
+            .news-item h3 {
+                color: #66b3ff;
+            }
+
+            .news-item .date {
+                color: #999;
+            }
+
+            .preprint-item h3 {
+                color: #e0e0e0;
+            }
+
+            a {
+                color: #66b3ff;
+            }
+        }
     </style>
 </head>
 <body>
@@ -121,39 +189,57 @@
         <div class="intro">
             <h1>Hanxu Hu</h1>
             <br>
-            <p>I'm a 1st Year (starting from 2024 Fall) PhD student at University of Zurich co-supervised by Prof. <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/sennrich.html" style="color:#3399ff;">Rico Sennrich</a> and Prof. <a href="http://ivan-titov.org/" style="color:#3399ff;">Ivan Titov</a> at University of Edinburgh, and will work closely with Dr. <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/vamvas.html" style="color:#3399ff;">Jannis Vamvas.</a> </p>
-            <p>I'm a research intern at Microsoft Research mentored by Dr. <a href="https://xingxingzhang.github.io/" style="color:#3399ff;">Xingxing Zhang</a> and was a member of <a href="https://edinburghnlp.inf.ed.ac.uk" style="color:#3399ff;">EdinburghNLP</a> advised by Prof. <a href="https://ducdauge.github.io/" style="color:#3399ff;">Edoardo Ponti</a> and a research assistant at <a href="https://nlp.westlake.edu.cn/index.htm" style="color:#3399ff;">WestlakeNLP</a> advised by Prof. <a href="https://frcchang.github.io/" style="color:#3399ff;">Yue Zhang</a>. I have done research about instruction tuning, in-context learning, and cross-lingual transfer. </p> 
-            <p>I'm interested in scalable methods in both post-training and <del><a href="https://youtu.be/1yvBqasHLZs?t=479">pre-training</a></del> stages of Large Language Models. And I am trying to be a full-stack Large Language Model researcher. </p>
-            <p>I often read <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" style="color:#3399ff;">The Bitter Lesson</a>, learn a lot from it. </p>
+            <p>I'm a Second Year (starting from 2024 Fall) PhD student at University of Zurich co-supervised by Prof. <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/sennrich.html" style="color:#3399ff;">Rico Sennrich</a> and Prof. <a href="http://ivan-titov.org/" style="color:#3399ff;">Ivan Titov</a> at University of Edinburgh, and will work closely with Dr. <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/vamvas.html" style="color:#3399ff;">Jannis Vamvas.</a> </p>
+            <p>I was a research intern at Microsoft Research mentored by Dr. <a href="https://xingxingzhang.github.io/" style="color:#3399ff;">Xingxing Zhang</a> and was a member of <a href="https://edinburghnlp.inf.ed.ac.uk" style="color:#3399ff;">EdinburghNLP</a> advised by Prof. <a href="https://ducdauge.github.io/" style="color:#3399ff;">Edoardo Ponti</a> and a research assistant at <a href="https://nlp.westlake.edu.cn/index.htm" style="color:#3399ff;">WestlakeNLP</a> advised by Prof. <a href="https://frcchang.github.io/" style="color:#3399ff;">Yue Zhang</a>. </p> 
+            <p>Currently, I'm working on synthetic data for reasoning and post-training of Large Language Models. Previously, I also worked on multilinguality</p>
+            <p>I read <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" style="color:#3399ff;">The Bitter Lesson</a>, learn a lot from it. </p>
         </div>
-        <img src="images/hanxu.jpg" alt="Hanxu Hu">
+        <img src="images/cat_hx.jpg" alt="Hanxu Hu">
     </div>
     <div class="links">
-        <a href="mailto:huhanxu1233@gmail.com">Email</a> / 
-        <a href="https://scholar.google.com/citations?hl=en&user=r9fCUd8AAAAJ">Google Scholar</a> / 
-        <a href="https://github.com/hanxuhu">Github</a> / 
+        <a href="mailto:huhanxu1233@gmail.com">Email</a> /
+        <a href="https://scholar.google.com/citations?hl=en&user=r9fCUd8AAAAJ">Google Scholar</a> /
+        <a href="https://github.com/hanxuhu">Github</a> /
         <a href="https://x.com/huhanxu1">Twitter</a>
     </div>
+
     <div class="research">
-        <h2>Recent Preprints</h2>
-        <div class="preprint-item">
-            <h3>Source-primed Multi-turn Conversation Helps Large Language Models Translate Documents</h3>
-            <p class="author-list"><strong>Hanxu Hu</strong>, Jannis Vamvas, and Rico Sennrich</p>
-            <p><a href="https://arxiv.org/pdf/2503.10494">arXiv 2503.10494</a></p>
+        <h2>News</h2>
+        <div class="news-item">
+            <p><strong>[2025-10]</strong>   Our QueST paper is released! <a href="https://arxiv.org/pdf/2510.17715">arXiv</a></p>
+            <p></p>
+            <p><strong>[2025-10]</strong>   Will co-organize a workshop on <a href="https://multilingual-multicultural-evaluation.github.io/">Multilingual and Multicultural Evaluation</a> at EACL 2026! See you in Morroco!</p>
+            <p></p>
+            <p><strong>[2025-10]</strong>   Will co-organize a workshop on <a href="https://workshop-multi-turn-interaction.github.io/">Multi-Turn Interactions in LLMs</a> at NeurIPS 2025! See you in San Diego!</p>
+            <p></p>
+            <p><strong>[2025-08]</strong>   Three papers accepted at EMNLP 2025! One is about <a href="https://arxiv.org/pdf/2503.10494">Multi-turn translation using LLMs</a>, one is about <a href="https://arxiv.org/pdf/2502.07346">comprehensive multilingual evaluation</a>, and one is about <a href="https://arxiv.org/abs/2509.15218">decoding for contamination detection</a>.</p>
+            <p></p>
+            <p><strong>[2025-03]</strong>   One paper about sequential instruction tuning <a href="https://arxiv.org/pdf/2403.07794">accepted</a> at NAACL 2025!</p>
+            <p></p>
+            <p><strong>[2024-09]</strong>   Started my PhD at University of Zurich.</p>
+            <p></p>
         </div>
-        <div class="preprint-item">
-            <h3>Generalizing From Short to Long: Effective Data Synthesis for Long-Context Instruction Tuning</h3>
-            <p class="author-list">Wenhao Zhu, Pinzhen Chen, <strong>Hanxu Hu</strong>, Shujian Huang, Fei Yuan, Jiajun Chen, Alexandra Birch</p>
-            <p><a href="https://arxiv.org/pdf/2502.15592">arXiv 2502.15592</a></p>
-        </div>
-        <div class="preprint-item">
-            <h3>A Comprehensive Multilingual Evaluation Suite for Large Language Models</h3>
-            <p class="author-list">Xu Huang, Wenhao Zhu, <strong>Hanxu Hu</strong>, Conghui He, Lei Li, Shujian Huang, Fei Yuan</p>
-            <p><a href="https://arxiv.org/pdf/2502.07346">arXiv 2502.07346</a></p>
-        </div>
-        
+
         <h2>Selected Papers</h2>
         <p>You can find all papers in my google scholar page.</p>
+        <div class="research-item">
+            <img src="images/quest_img.jpg" alt="">
+            <div>
+                <h3>QueST: Incentivizing LLMs to Generate Difficult Problems</h3>
+                <p class="author-list"><strong>Hanxu Hu</strong>, Xingxing Zhang, Jannis Vamvas, Rico Sennrich, and Furu Wei</p>
+                <p><em>Preprint</em></p>
+                <p><a href="https://arxiv.org/pdf/2510.17715">arXiv</a></p>
+            </div>
+        </div>
+        <div class="research-item">
+            <img src="images/MT.jpg" alt="">
+            <div>
+                <h3>Source-primed Multi-turn Conversation Helps Large Language Models Translate Documents</h3>
+                <p class="author-list"><strong>Hanxu Hu</strong>, Jannis Vamvas, and Rico Sennrich</p>
+                <p><em>EMNLP 2025 Findings</em></p>
+                <p><a href="https://github.com/ZurichNLP/multiturn-llm-docmt">Code</a> / <a href="https://arxiv.org/pdf/2503.10494">arXiv</a></p>
+            </div>
+        </div>
         <div class="research-item">
             <img src="images/sit_image.jpg" alt="">
             <div>
