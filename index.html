@@ -1,309 +1,538 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hanxu Hu's Homepage</title>
-    <style>
-        /* 默认浅色模式 */
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #ffffff;
-            color: #000000;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 50px;
-        }
-        .header img {
-            width: 292px;
-            height: 300px;
-            margin-left: 20px;
-        }
-        .header figure {
-            margin: 0;
-            margin-left: 20px;
-            text-align: center;
-        }
-        .header figcaption {
-            font-size: 0.9em;
-            color: #666;
-            margin-top: 10px;
-            font-style: italic;
-            max-width: 292px;
-        }
-        .header .intro {
-            flex: 1;
-            max-width: 55%;
-            font-size: 1.1em;
-            text-align: left;
-        }
-        .header h1 {
-            margin: 0 0 10px;
-        }
-        .header p {
-            margin: 10px 0;
-        }
-        .links {
-            margin: 20px 0;
-            text-align: center;
-            font-size: 1.2em;
-        }
-        .links a {
-            margin: 0 10px;
-            text-decoration: none;
-            color: #3399ff;
-        }
-        .research {
-            margin-bottom: 30px;
-        }
-        .research h2 {
-            margin-bottom: 20px;
-        }
-        .research-item {
-            background-color: #f9f9f9;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            font-size: 0.9em;
-            flex-wrap: wrap;
-        }
-        .research-item img {
-            max-width: 100px;
-            height: 100px;
-            border-radius: 10px;
-            margin-right: 10px;
-        }
-        .research-item h3 {
-            margin: 10px 0;
-            font-size: 1.2em;
-            color: #3399ff;
-        }
-        .research-item p {
-            margin: 5px 0;
-        }
-        .author-list {
-            font-size: 1.1em;
-        }
-        .author-list strong {
-            font-weight: bold;
-        }
-        .links a {
-            text-decoration: none;
-            color: #3399ff;
-            margin-right: 10px;
-        }
-        .highlight-red {
-            color: #FF0000;
-        }
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-            }
-            .header img {
-                width: 150px;
-                height: 150px;
-            }
-            .header figure {
-                margin-left: 0;
-            }
-            .header figcaption {
-                max-width: 150px;
-            }
-            .research-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .research-item img {
-                margin-bottom: 10px;
-                margin-right: 0;
-            }
-        }
-        .preprint-item {
-            margin-bottom: 15px;
-            font-size: 0.9em;
-        }
-        .preprint-item h3 {
-            margin: 5px 0;
-            font-size: 1.1em;
-            color: #000000;
-        }
-        .news-item {
-            margin-bottom: 15px;
-            padding: 15px;
-            background-color: #f0f8ff;
-            border-left: 4px solid #3399ff;
-            border-radius: 5px;
-            font-size: 1.1em;
-            font-style: italic;
-        }
-        .news-item strong {
-            margin-right: 10px;
-        }
-        .news-item h3 {
-            margin: 5px 0 10px 0;
-            font-size: 1.1em;
-            color: #3399ff;
-        }
-        .news-item .date {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 5px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanxu Hu</title>
+<meta name="description" content="Hanxu Hu — PhD student at the University of Zurich working on post-training of large language models, with a focus on synthetic data and difficulty-aware learning.">
+<meta property="og:title" content="Hanxu Hu">
+<meta property="og:description" content="PhD student at the University of Zurich. Post-training of LLMs · synthetic data · difficulty-aware learning · agentic reasoning.">
+<meta property="og:type" content="profile">
 
-        /* 暗色模式 */
-        @media (prefers-color-scheme: dark) {
-            body {
-                background-color: #1a1a1a;
-                color: #e0e0e0;
-            }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
 
-            .header a, .links a {
-                color: #66b3ff;
-            }
+<style>
+  :root {
+    --bg:          #faf7f1;
+    --bg-subtle:   #f3eee4;
+    --ink:         #1c1a17;
+    --ink-soft:    #4a463f;
+    --ink-faint:   #8a8579;
+    --rule:        #d9d2c2;
+    --accent:      #8a3324;
+    --accent-soft: #b85a47;
+  }
 
-            .header figcaption {
-                color: #999;
-            }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:          #15140f;
+      --bg-subtle:   #1f1d17;
+      --ink:         #ece5d4;
+      --ink-soft:    #b8b1a0;
+      --ink-faint:   #7a7468;
+      --rule:        #2e2a22;
+      --accent:      #d28166;
+      --accent-soft: #b85a47;
+    }
+  }
 
-            .research-item {
-                background-color: #2a2a2a;
-                color: #e0e0e0;
-            }
+  * { box-sizing: border-box; }
 
-            .research-item h3 {
-                color: #66b3ff;
-            }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
-            .news-item {
-                background-color: #1e2a3a;
-                border-left-color: #66b3ff;
-            }
+  body {
+    font-family: 'Newsreader', 'Source Serif Pro', Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 28px 96px;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
 
-            .news-item h3 {
-                color: #66b3ff;
-            }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-soft);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-            .news-item .date {
-                color: #999;
-            }
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 56px;
+  }
+  .hero-text h1 {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.1;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .hero-text .role {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+    font-size: 17px;
+  }
+  .hero-text p {
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .hero-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 2px;
+    filter: contrast(0.98);
+  }
 
-            .preprint-item h3 {
-                color: #e0e0e0;
-            }
+  /* Links row */
+  .links {
+    margin: 28px 0 0;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .links a {
+    margin-right: 6px;
+    border-bottom: none;
+    color: var(--ink-soft);
+  }
+  .links a:hover { color: var(--accent); }
+  .links .sep {
+    color: var(--ink-faint);
+    margin-right: 6px;
+    user-select: none;
+  }
 
-            a {
-                color: #66b3ff;
-            }
-        }
-    </style>
+  /* Section structure */
+  section { margin-top: 64px; }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Research narrative */
+  .narrative p { margin: 0 0 12px; }
+  .keywords {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* News list */
+  .news-list {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 18px 20px;
+    font-size: 16px;
+  }
+  .news-date {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 4px;
+    font-feature-settings: "tnum";
+  }
+  .news-item { color: var(--ink); margin: 0; }
+
+  /* Papers */
+  .paper {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 22px;
+    margin-bottom: 36px;
+    align-items: start;
+  }
+  .paper-thumb {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 2px;
+    background: var(--bg-subtle);
+  }
+  .paper-title {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: -2px 0 6px;
+    color: var(--ink);
+  }
+  .paper-authors {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 4px;
+    line-height: 1.45;
+  }
+  .paper-authors strong { font-weight: 600; color: var(--ink); }
+  .paper-venue {
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+  }
+  .paper-venue .award {
+    color: var(--accent);
+    font-style: normal;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    margin-left: 6px;
+  }
+  .paper-links {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .paper-links a {
+    color: var(--ink-soft);
+    border-bottom: none;
+    margin-right: 12px;
+  }
+  .paper-links a:hover { color: var(--accent); }
+
+  /* Compact lists (service, workshops, experience) */
+  .list-item {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 20px;
+    margin-bottom: 14px;
+    font-size: 16px;
+  }
+  .list-tag {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 2px;
+  }
+  .list-content { color: var(--ink); }
+  .list-content em { color: var(--ink-soft); }
+
+  /* Misc / personal */
+  .misc-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .misc-grid img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .misc-caption {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 8px 0 0;
+  }
+  .misc-text p { margin: 0 0 12px; }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+
+  /* Stagger fade-in */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero, section {
+    animation: rise 0.6s ease-out both;
+  }
+  section:nth-of-type(1) { animation-delay: 0.08s; }
+  section:nth-of-type(2) { animation-delay: 0.16s; }
+  section:nth-of-type(3) { animation-delay: 0.24s; }
+  section:nth-of-type(4) { animation-delay: 0.32s; }
+  section:nth-of-type(5) { animation-delay: 0.40s; }
+  section:nth-of-type(6) { animation-delay: 0.48s; }
+  section:nth-of-type(7) { animation-delay: 0.56s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero, section { animation: none; }
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 48px 22px 64px; font-size: 17px; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hero-photo {
+      width: 120px;
+      height: 120px;
+      order: -1;
+    }
+    .hero-text h1 { font-size: 36px; }
+    .paper {
+      grid-template-columns: 72px 1fr;
+      gap: 16px;
+    }
+    .paper-thumb { width: 72px; height: 72px; }
+    .news-list, .list-item {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .news-date, .list-tag { padding-top: 0; }
+    .misc-grid {
+      grid-template-columns: 1fr;
+    }
+    .misc-grid img { width: 120px; height: 120px; }
+  }
+</style>
 </head>
 <body>
-    <div class="header">
-        <div class="intro">
-            <h1>Hanxu Hu</h1>
-            <br>
-            <p>I'm a Second Year (starting from 2024 Fall) PhD student at University of Zurich co-supervised by Prof. <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/sennrich.html" style="color:#3399ff;">Rico Sennrich</a> and Prof. <a href="http://ivan-titov.org/" style="color:#3399ff;">Ivan Titov</a> at University of Edinburgh, and will work closely with Dr. <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/vamvas.html" style="color:#3399ff;">Jannis Vamvas.</a> </p>
-            <p>I was a research intern at Microsoft Research mentored by Dr. <a href="https://xingxingzhang.github.io/" style="color:#3399ff;">Xingxing Zhang</a> and was a member of <a href="https://edinburghnlp.inf.ed.ac.uk" style="color:#3399ff;">EdinburghNLP</a> advised by Prof. <a href="https://ducdauge.github.io/" style="color:#3399ff;">Edoardo Ponti</a> and a research assistant at <a href="https://nlp.westlake.edu.cn/index.htm" style="color:#3399ff;">WestlakeNLP</a> advised by Prof. <a href="https://frcchang.github.io/" style="color:#3399ff;">Yue Zhang</a>. </p> 
-            <p>Currently, I'm working on synthetic data for reasoning and post-training of Large Language Models. Previously, I also worked on multilinguality</p>
-            <p>I read <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" style="color:#3399ff;">The Bitter Lesson</a>, learn a lot from it. </p>
-        </div>
-        <figure>
-            <img src="images/cat_hx.jpg" alt="Derby the cat">
-            <figcaption>His(the cat) name is Derby, he is born in December of 2024</figcaption>
-        </figure>
-    </div>
-    <div class="links">
-        <a href="mailto:huhanxu1233@gmail.com">Email</a> /
-        <a href="https://scholar.google.com/citations?hl=en&user=r9fCUd8AAAAJ">Google Scholar</a> /
-        <a href="https://github.com/hanxuhu">Github</a> /
-        <a href="https://x.com/huhanxu1">Twitter</a>
-    </div>
 
-    <div class="research">
-        <h2>News</h2>
-        <div class="news-item">
-            <p><strong>[2025-10]</strong>   Our QueST paper is released! <a href="https://arxiv.org/pdf/2510.17715">arXiv</a></p>
-            <p></p>
-            <p><strong>[2025-10]</strong>   Will co-organize a workshop on <a href="https://multilingual-multicultural-evaluation.github.io/">Multilingual and Multicultural Evaluation</a> at EACL 2026! See you in Morroco!</p>
-            <p></p>
-            <p><strong>[2025-10]</strong>   Will co-organize a workshop on <a href="https://workshop-multi-turn-interaction.github.io/">Multi-Turn Interactions in LLMs</a> at NeurIPS 2025! See you in San Diego!</p>
-            <p></p>
-            <p><strong>[2025-08]</strong>   Three papers accepted at EMNLP 2025! One is about <a href="https://arxiv.org/pdf/2503.10494">Multi-turn translation using LLMs</a>, one is about <a href="https://arxiv.org/pdf/2502.07346">comprehensive multilingual evaluation</a>, and one is about <a href="https://arxiv.org/abs/2509.15218">decoding for contamination detection</a>.</p>
-            <p></p>
-            <p><strong>[2025-03]</strong>   One paper about sequential instruction tuning <a href="https://arxiv.org/pdf/2403.07794">accepted</a> at NAACL 2025!</p>
-            <p></p>
-            <p><strong>[2024-09]</strong>   Started my PhD at University of Zurich.</p>
-            <p></p>
-        </div>
+<header class="hero">
+  <div class="hero-text">
+    <h1>Hanxu Hu</h1>
+    <p class="role">PhD student · University of Zurich</p>
+    <p>
+      I'm a second-year PhD student at the University of Zurich, co-supervised by
+      <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/sennrich.html">Rico Sennrich</a>
+      and <a href="http://ivan-titov.org/">Ivan Titov</a> (Edinburgh), working closely with
+      <a href="https://www.cl.uzh.ch/de/about-us/people/team/compling/vamvas.html">Jannis Vamvas</a>.
+    </p>
+    <p>
+      My research focuses on <em>reasoning and agentic training of large language models</em>.
+    </p>
+    <p>
+      Previously: research intern at Microsoft Research with
+      <a href="https://xingxingzhang.github.io/">Xingxing Zhang</a>;
+      member of <a href="https://edinburghnlp.inf.ed.ac.uk">EdinburghNLP</a> with
+      <a href="https://ducdauge.github.io/">Edoardo Ponti</a>;
+      research assistant at <a href="https://nlp.westlake.edu.cn/index.htm">WestlakeNLP</a> with
+      <a href="https://frcchang.github.io/">Yue Zhang</a>.
+    </p>
 
-        <h2>Selected Papers</h2>
-        <p>You can find all papers in my google scholar page.</p>
-        <div class="research-item">
-            <img src="images/quest_img.jpg" alt="">
-            <div>
-                <h3>QueST: Incentivizing LLMs to Generate Difficult Problems</h3>
-                <p class="author-list"><strong>Hanxu Hu</strong>, Xingxing Zhang, Jannis Vamvas, Rico Sennrich, and Furu Wei</p>
-                <p><em>Preprint</em></p>
-                <p><a href="https://arxiv.org/pdf/2510.17715">arXiv</a></p>
-            </div>
-        </div>
-        <div class="research-item">
-            <img src="images/MT.jpg" alt="">
-            <div>
-                <h3>Source-primed Multi-turn Conversation Helps LLMs Translate Documents</h3>
-                <p class="author-list"><strong>Hanxu Hu</strong>, Jannis Vamvas, and Rico Sennrich</p>
-                <p><em>EMNLP 2025 Findings</em></p>
-                <p><a href="https://github.com/ZurichNLP/multiturn-llm-docmt">Code</a> / <a href="https://arxiv.org/pdf/2503.10494">arXiv</a></p>
-            </div>
-        </div>
-        <div class="research-item">
-            <img src="images/sit_image.jpg" alt="">
-            <div>
-                <h3>Fine-tuning Large Language Models with Sequential Instructions</h3>
-                <p class="author-list"><strong>Hanxu Hu</strong>*, Simon Yu*, Pinzhen Chen*, Edoardo M. Ponti</p>
-                <p><em>NAACL 2025 Main</em></p>
-                <p><a href="https://seqit.github.io/">Project Page</a> / <a href="https://arxiv.org/abs/2403.07794">arXiv</a></p>
-            </div>
-        </div>
-        <div class="research-item">
-            <img src="images/cos_image.jpg" alt="">
-            <div>
-                <h3>Chain-of-Symbol Prompting For Spatial Reasoning in Large Language Models</h3>
-                <p class="author-list"><strong>Hanxu Hu</strong>*, Hongyuan Lu*, Huajian Zhang, Yun-Ze Song, and Yue Zhang</p>
-                <p><em>COLM 2024</em></p>
-                <p><a href="https://github.com/hanxuhu/chain-of-symbol-planning">Code</a> / <a href="https://arxiv.org/pdf/2305.10276">arXiv</a></p>
-            </div>
-        </div>
-        <div class="research-item">
-            <img src="images/meta_image.jpg" alt="">
-            <div>
-                <h3>Meta-Learning For Multi-Modal Cross-lingual Transfer</h3>
-                <p class="author-list"><strong>Hanxu Hu</strong> and Frank Keller</p>
-                <p><em>MRL at EMNLP 2023 <span class="highlight-red"><strong>(Best Paper Nomination)</strong></span></em></p>
-                <p><a href="">Code</a> / <a href="https://arxiv.org/abs/2305.14843">arXiv</a></p>
-            </div>
-        </div>
-        <div class="section">
-            <h2>Service</h2>
-            <ul>
-                <li><strong>Reviewer:</strong> EMNLP 2023, NeurIPS 2024, NAACL 2025, ACL 2025, ICML 2025, COLM 2025</li>
-                <li><strong>Teaching Assistant:</strong> MLP Course 23-24 at University of Edinburgh, LLM Course 24Fall at University of Zurich</li>
-            </ul>
-        </div>
-        <div class="section">
-            <h2>Acknowledgments</h2>
-            <p>I am lucky to work with many enthusiastic, intelligent, and hardworking peers, such as <a href="https://pinzhenchen.github.io/">Pinzhen Chen</a> at UofEdinburgh, <a href="https://simon-yu.netlify.app/">Simon Yu</a> at NEU, <a href="https://chenmientan.github.io/">Chenmien Tan</a> at UofEdinburgh,  <a href="https://owennju.github.io/">Wenhao Zhu</a> at Nanjing University, <a href="https://zeroyuhuang.github.io/">Zeyu Huang</a> at UofEdinburgh. I learnt a lot from them. </p>
-        </div>
+    <nav class="links">
+      <a href="mailto:huhanxu1233@gmail.com">Email</a><span class="sep">·</span>
+      <a href="https://scholar.google.com/citations?hl=en&user=r9fCUd8AAAAJ">Scholar</a><span class="sep">·</span>
+      <a href="https://github.com/hanxuhu">GitHub</a><span class="sep">·</span>
+      <a href="https://x.com/huhanxu1">Twitter</a><span class="sep">·</span>
+      <a href="resume/hanxu_cv_phd_latest.pdf">CV</a>
+    </nav>
+  </div>
+  <img class="hero-photo" src="images/cat_hx.jpg" alt="Hanxu with his cat Derby">
+</header>
+
+<section>
+  <h2 class="section-label">News</h2>
+  <div class="news-list">
+    <div class="news-date">May 2026</div>
+    <p class="news-item">
+      Started as a student researcher at <strong>Meituan M17 · LongCat</strong>, working on long-horizon tasks for agentic training.
+    </p>
+
+    <div class="news-date">Oct 2025</div>
+    <p class="news-item">
+      <strong>QueST</strong> is out on <a href="https://arxiv.org/pdf/2510.17715">arXiv</a> —
+      incentivizing LLMs to generate difficult problems for code reasoning.
+    </p>
+
+    <div class="news-date">Oct 2025</div>
+    <p class="news-item">
+      Co-organizing a workshop on
+      <a href="https://multilingual-multicultural-evaluation.github.io/">Multilingual and Multicultural Evaluation</a>
+      at EACL 2026 — see you in Morocco.
+    </p>
+
+    <div class="news-date">Oct 2025</div>
+    <p class="news-item">
+      Co-organizing the workshop on
+      <a href="https://workshop-multi-turn-interaction.github.io/">Multi-Turn Interactions in LLMs</a>
+      at NeurIPS 2025 — see you in San Diego.
+    </p>
+
+    <div class="news-date">Aug 2025</div>
+    <p class="news-item">
+      Three papers accepted at EMNLP 2025:
+      <a href="https://arxiv.org/pdf/2503.10494">multi-turn document translation</a>,
+      <a href="https://arxiv.org/pdf/2502.07346">multilingual evaluation</a>, and
+      <a href="https://arxiv.org/abs/2509.15218">decoding for contamination detection</a>.
+    </p>
+
+    <div class="news-date">Apr 2025</div>
+    <p class="news-item">
+      Started as a student researcher at <strong>Microsoft Research</strong> (Apr–Sep 2025) with <a href="https://xingxingzhang.github.io/">Xingxing Zhang</a>.
+    </p>
+
+    <div class="news-date">Mar 2025</div>
+    <p class="news-item">
+      <a href="https://arxiv.org/pdf/2403.07794">Sequential Instruction Tuning (SIT)</a>
+      accepted at NAACL 2025.
+    </p>
+
+    <div class="news-date">Sep 2024</div>
+    <p class="news-item">Started my PhD at the University of Zurich.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-label">Selected Papers</h2>
+  <p style="margin: -8px 0 28px; font-size: 15px; color: var(--ink-soft); font-style: italic;">
+    Full list on
+    <a href="https://scholar.google.com/citations?hl=en&user=r9fCUd8AAAAJ">Google Scholar</a>.
+  </p>
+
+  <article class="paper">
+    <img class="paper-thumb" src="images/quest_img.jpg" alt="">
+    <div>
+      <h3 class="paper-title">QueST: Incentivizing LLMs to Generate Difficult Problems</h3>
+      <p class="paper-authors"><strong>Hanxu Hu</strong>, Xingxing Zhang, Jannis Vamvas, Rico Sennrich, Furu Wei</p>
+      <p class="paper-venue">Preprint, 2025</p>
+      <div class="paper-links">
+        <a href="https://arxiv.org/pdf/2510.17715">arXiv</a>
+      </div>
     </div>
-    <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=ro_Adg9UnIt17bbXt17jo3lMvJq1MsilPhT7EpuxCbI"></script>
+  </article>
+
+  <article class="paper">
+    <img class="paper-thumb" src="images/MT.jpg" alt="">
+    <div>
+      <h3 class="paper-title">Source-Primed Multi-Turn Conversation Helps LLMs Translate Documents</h3>
+      <p class="paper-authors"><strong>Hanxu Hu</strong>, Jannis Vamvas, Rico Sennrich</p>
+      <p class="paper-venue">EMNLP 2025 Findings</p>
+      <div class="paper-links">
+        <a href="https://github.com/ZurichNLP/multiturn-llm-docmt">Code</a>
+        <a href="https://arxiv.org/pdf/2503.10494">arXiv</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <img class="paper-thumb" src="images/sit_image.jpg" alt="">
+    <div>
+      <h3 class="paper-title">Fine-tuning Large Language Models with Sequential Instructions</h3>
+      <p class="paper-authors"><strong>Hanxu Hu</strong>*, Simon Yu*, Pinzhen Chen*, Edoardo M. Ponti</p>
+      <p class="paper-venue">NAACL 2025 (Main)</p>
+      <div class="paper-links">
+        <a href="https://seqit.github.io/">Project</a>
+        <a href="https://arxiv.org/abs/2403.07794">arXiv</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <img class="paper-thumb" src="images/cos_image.jpg" alt="">
+    <div>
+      <h3 class="paper-title">Chain-of-Symbol Prompting for Spatial Reasoning in LLMs</h3>
+      <p class="paper-authors"><strong>Hanxu Hu</strong>*, Hongyuan Lu*, Huajian Zhang, Yun-Ze Song, Yue Zhang</p>
+      <p class="paper-venue">COLM 2024</p>
+      <div class="paper-links">
+        <a href="https://github.com/hanxuhu/chain-of-symbol-planning">Code</a>
+        <a href="https://arxiv.org/pdf/2305.10276">arXiv</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <img class="paper-thumb" src="images/meta_image.jpg" alt="">
+    <div>
+      <h3 class="paper-title">Meta-Learning for Multi-Modal Cross-Lingual Transfer</h3>
+      <p class="paper-authors"><strong>Hanxu Hu</strong>, Frank Keller</p>
+      <p class="paper-venue">
+        MRL @ EMNLP 2023<span class="award">Best Paper Nomination</span>
+      </p>
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2305.14843">arXiv</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section>
+  <h2 class="section-label">Workshops Organized</h2>
+  <div class="list-item">
+    <span class="list-tag">NeurIPS '25</span>
+    <span class="list-content">
+      <a href="https://workshop-multi-turn-interaction.github.io/">Multi-Turn Interactions in LLMs</a> — co-organizer
+    </span>
+  </div>
+  <div class="list-item">
+    <span class="list-tag">EACL '26</span>
+    <span class="list-content">
+      <a href="https://multilingual-multicultural-evaluation.github.io/">Multilingual and Multicultural Evaluation</a> — co-organizer
+    </span>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-label">Service & Teaching</h2>
+  <div class="list-item">
+    <span class="list-tag">Reviewer</span>
+    <span class="list-content">EMNLP 2023, NeurIPS 2024, NAACL 2025, ACL 2025, ICML 2025, COLM 2025</span>
+  </div>
+  <div class="list-item">
+    <span class="list-tag">TA</span>
+    <span class="list-content">
+      Machine Learning Practical (Edinburgh, 23–24);
+      <em>Large Language Models</em> (Zurich, 24 Fall)
+    </span>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-label">Experience</h2>
+  <div class="list-item">
+    <span class="list-tag">2026 –</span>
+    <span class="list-content">
+      Student Researcher, <strong>Meituan M17 · LongCat</strong> — long-horizon tasks for agentic training
+    </span>
+  </div>
+  <div class="list-item">
+    <span class="list-tag">2025</span>
+    <span class="list-content">
+      Student Researcher, <strong>Microsoft Research</strong> — code reasoning with
+      <a href="https://xingxingzhang.github.io/">Xingxing Zhang</a>
+    </span>
+  </div>
+  <div class="list-item">
+    <span class="list-tag">2022–23</span>
+    <span class="list-content">
+      Research Assistant, <strong>WestlakeNLP</strong> — with
+      <a href="https://frcchang.github.io/">Yue Zhang</a>
+    </span>
+  </div>
+</section>
+
+<footer>
+  Last updated May 2026.
+</footer>
+
+<script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=ro_Adg9UnIt17bbXt17jo3lMvJq1MsilPhT7EpuxCbI"></script>
 </body>
 </html>
